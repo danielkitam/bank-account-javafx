@@ -44,6 +44,7 @@ public class WithdrawWindow {
         VBox box = new VBox(10, amountField, withdrawButton, status);
         stage.setScene(new Scene(box, 300, 150));
         stage.setTitle("Withdraw Money");
+        stage.getScene().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.show();
     }
 }

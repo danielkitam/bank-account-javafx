@@ -13,6 +13,7 @@ public class Dashboard {
 
     public Dashboard(User user) {
         this.user = user;
+
     }
 
     public void show() {
@@ -29,6 +30,7 @@ public class Dashboard {
             Stage balStage = new Stage();
             Label balanceLabel = new Label("Current Balance: $" + user.getAccount().getBalance());
             balStage.setScene(new Scene(new VBox(balanceLabel), 250, 100));
+
             balStage.show();
         });
 
@@ -50,6 +52,7 @@ public class Dashboard {
 
         Scene dashboardScene = new Scene(dashboardRoot, 300, 250);
         dashboardStage.setScene(dashboardScene);
+        dashboardStage.getScene().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         dashboardStage.show();
     }
 }

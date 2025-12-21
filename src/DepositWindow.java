@@ -43,6 +43,7 @@ public class DepositWindow {
         VBox box = new VBox(10, amountField, depositButton, status);
         stage.setScene(new Scene(box, 250, 150));
         stage.setTitle("Deposit Money");
+        stage.getScene().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
         stage.show();
     }
 }

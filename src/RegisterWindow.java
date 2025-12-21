@@ -5,6 +5,10 @@ import javafx.scene.*;
 import javafx.scene.control.*;
 import javafx.scene.layout.*;
 
+import javafx.animation.FadeTransition;
+import javafx.animation.TranslateTransition;
+import javafx.util.Duration;
+
 import java.util.Objects;
 import java.util.Random;
 
@@ -101,6 +105,9 @@ public class RegisterWindow {
 
             if (!isValidEmail(email)) {
                 status.setText("Invalid email format.");
+                status.getStyleClass().setAll("label", "status-error");
+                animateStatus(status);
+
                 return;
             }
 
@@ -135,7 +142,9 @@ public class RegisterWindow {
             Database.saveUsers(Main.users);
 
             status.setText("Account created successfully!");
-            status.getStyleClass().add("success");
+            status.getStyleClass().setAll("label", "success");
+            animateStatus(status);
+
         });
 
         VBox root = new VBox(10,
@@ -149,6 +158,33 @@ public class RegisterWindow {
         stage.setScene(new Scene(root, 320, 430));
         stage.getScene().getStylesheets().add(getClass().getResource("style.css").toExternalForm());
 
+        root.setOpacity(0);
+        playEntranceAnimation(root);
+
         stage.show();
     }
+
+    private void playEntranceAnimation(VBox root) {
+
+        // Fade in
+        FadeTransition fade = new FadeTransition(Duration.millis(700), root);
+        fade.setFromValue(0);
+        fade.setToValue(1);
+
+        // Slide up
+        TranslateTransition slide = new TranslateTransition(Duration.millis(700), root);
+        slide.setFromY(30);
+        slide.setToY(0);
+
+        fade.play();
+        slide.play();
+    }
+
+    private void animateStatus(Label status) {
+        FadeTransition ft = new FadeTransition(Duration.millis(300), status);
+        ft.setFromValue(0);
+        ft.setToValue(1);
+        ft.play();
+    }
+
 }
